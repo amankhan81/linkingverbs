@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Grammar Masterclass: Linking & Action Verbs</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&family=Inter:wght@400;500&family=Crimson+Pro:ital,wght@1,600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        /* CORE PRESENTATION ENGINE */
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        
+        body {
+            background-color: #020617;
+            font-family: 'Inter', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            overflow: hidden;
+        }
+
+        .presentation-deck {
+            position: relative;
+            width: 1280px;
+            height: 720px;
+        }
+
+        /* SLIDE CONTAINER STYLING */
+        .slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 1280px;
+            height: 720px;
+            background-color: #0f172a;
+            color: #f8fafc;
+            padding: 60px;
+            display: none; 
+            flex-direction: column;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            box-shadow: 0 50px 100px -20px rgba(0, 0, 0, 0.8);
+        }
+
+        .slide.active { display: flex; }
+
+        /* DECORATIVE ELEMENTS */
+        .slide::before {
+            content: '';
+            position: absolute;
+            width: 800px;
+            height: 800px;
+            background: radial-gradient(circle, rgba(99, 102, 241, 0.1) 0%, rgba(15, 23, 42, 0) 70%);
+            top: -300px;
+            right: -300px;
+            z-index: 0;
+        }
+
+        .slide::after {
+            content: '';
+            position: absolute;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(244, 114, 182, 0.05) 0%, rgba(15, 23, 42, 0) 70%);
+            bottom: -150px;
+            left: -150px;
+            z-index: 0;
+        }
+
+        .slide > * { position: relative; z-index: 1; }
+
+        /* TYPOGRAPHY */
+        h1 { font-family: 'Poppins', sans-serif; font-size: 80px; font-weight: 700; line-height: 1.1; margin-bottom: 20px; text-align: center; }
+        h1 span { color: #818cf8; }
+        
+        .slide-title { 
+            font-family: 'Poppins', sans-serif; 
+            font-size: 42px; 
+            font-weight: 600; 
+            margin-bottom: 30px; 
+            color: #818cf8; 
+            text-transform: uppercase; 
+            letter-spacing: 2px;
+            width: 100%;
+        }
+
+        .instruction-text { font-size: 22px; color: #94a3b8; line-height: 1.6; margin-bottom: 20px; }
+
+        /* INTERACTIVE QUIZ COMPONENTS */
+        .sentence-box {
+            font-family: 'Crimson Pro', serif;
+            font-style: italic;
+            font-size: 30px;
+            color: #818cf8;
+            padding: 20px;
+            background: rgba(99, 102, 241, 0.08);
+            border-left: 6px solid #6366f1;
+            margin: 20px 0;
+            line-height: 1.3;
+        }
+
+        .options-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 12px;
+            margin-top: 10px;
+        }
+
+        .option-btn {
+            background: rgba(255, 255, 255, 0.03);
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            color: #e2e8f0;
+            padding: 15px 25px;
+            border-radius: 16px;
+            font-size: 19px;
+            font-weight: 500;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+            text-align: left;
+            width: 100%;
+        }
+
+        .option-btn:hover {
+            background: rgba(99, 102, 241, 0.1);
+            border-color: #6366f1;
+            transform: translateX(10px);
+        }
+
+        .option-btn.correct { background: rgba(129, 140, 248, 0.15); border-color: #818cf8; color: #818cf8; }
+        .option-btn.incorrect { background: rgba(239, 68, 68, 0.15); border-color: #ef4444; color: #fca5a5; }
+        .option-btn i { margin-right: 20px; font-size: 18px; color: #6366f1; width: 25px; text-align: center; }
+
+        /* LAYOUTS & CONTAINERS */
+        .content-area { flex-grow: 1; display: flex; flex-direction: column; justify-content: center; }
+        .quiz-layout { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 60px; align-items: center; width: 100%; }
+        .image-container { height: 450px; border-radius: 30px; overflow: hidden; box-shadow: 0 30px 60px -15px rgba(0, 0, 0, 0.5); border: 1px solid rgba(255, 255, 255, 0.1); }
+        .image-container img { width: 100%; height: 100%; object-fit: cover; }
+
+        /* NAVIGATION & HUD */
+        .nav-controls { position: absolute; bottom: 50px; right: 60px; display: flex; align-items: center; gap: 20px; }
+        .btn-next { background: #818cf8; color: #0f172a; border: none; padding: 16px 40px; border-radius: 50px; font-size: 18px; font-weight: 700; text-transform: uppercase; cursor: pointer; opacity: 0; pointer-events: none; transition: all 0.3s; box-shadow: 0 10px 20px rgba(99, 102, 241, 0.2); }
+        .btn-next.visible { opacity: 1; pointer-events: auto; }
+        .progress-indicator { position: absolute; bottom: 60px; left: 60px; font-family: 'Poppins'; font-size: 16px; color: #475569; letter-spacing: 2px; }
+
+        /* RESULTS SCREEN */
+        .results-container { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; height: 100%; }
+        .final-score { font-size: 200px; font-weight: 700; color: #818cf8; font-family: 'Poppins'; line-height: 1; margin: 10px 0; text-shadow: 0 0 50px rgba(99, 102, 241, 0.2); }
+        .score-total { font-size: 60px; color: #6366f1; opacity: 0.8; }
+        .feedback-message { font-size: 32px; font-weight: 600; color: #fff; margin-bottom: 40px; }
+    </style>
+</head>
+<body>
+
+    <div class="presentation-deck">
+        
+        <!-- Slide 0: Intro -->
+        <div class="slide active" id="slide-0">
+            <div class="content-area">
+                <h1>Verb <span>Dynamics</span></h1>
+                <p style="text-align: center; font-size: 30px; margin-top: 10px;">Linking vs. Action Verbs (Grade 8)</p>
+                <div style="margin: 60px auto 0; width: 100px; height: 4px; background: #818cf8;"></div>
+                <button class="btn-next visible" style="margin: 40px auto 0; position: relative; opacity: 1; pointer-events: auto;" onclick="nextSlide()">Start Assessment</button>
+            </div>
+        </div>
+
+        <!-- Question 1 -->
+        <div class="slide" id="slide-1">
+            <h2 class="slide-title">Question 01</h2>
+            <div class="content-area">
+                <div class="quiz-layout">
+                    <div>
+                        <p class="instruction-text">Identify the type of verb used in this sentence:</p>
+                        <div class="sentence-box">"The chef <u>tasted</u> the soup before serving it."</div>
+                        <div class="options-grid">
+                            <button class="option-btn" onclick="checkAnswer(this, 1, true)"><i>A</i> Action Verb</button>
+                            <button class="option-btn" onclick="checkAnswer(this, 1, false)"><i>B</i> Linking Verb</button>
+                            <button class="option-btn" onclick="checkAnswer(this, 1, false)"><i>C</i> Helping Verb</button>
+                            <button class="option-btn" onclick="checkAnswer(this, 1, false)"><i>D</i> Preposition</button>
+                        </div>
+                    </div>
+                    <div class="image-container"><img src="https://images.unsplash.com/photo-1556910103-1c02745aae4d?auto=format&fit=crop&w=800&q=80" alt="Chef"></div>
+                </div>
+            </div>
+            <div class="progress-indicator">01 / 10</div>
+            <div class="nav-controls"><button class="btn-next" onclick="nextSlide()">Next Question <i class="fa-solid fa-arrow-right"></i></button></div>
+        </div>
+
+        <!-- Question 2 -->
+        <div class="slide" id="slide-2">
+            <h2 class="slide-title">Question 02</h2>
+            <div class="content-area">
+                <div class="quiz-layout">
+                    <div>
+                        <p class="instruction-text">Identify the type of verb used in this sentence:</p>
+                        <div class="sentence-box">"The soup <u>tasted</u> delicious."</div>
+                        <div class="options-grid">
+                            <button class="option-btn" onclick="checkAnswer(this, 2, false)"><i>A</i> Action Verb</button>
+                            <button class="option-btn" onclick="checkAnswer(this, 2, true)"><i>B</i> Linking Verb</button>
+                            <button class="option-btn" onclick="checkAnswer(this, 2, false)"><i>C</i> Transitive Verb</button>
+                            <button class="option-btn" onclick="checkAnswer(this, 2, false)"><i>D</i> Adjective</button>
+                        </div>
+                    </div>
+                    <div class="image-container"><img src="https://images.unsplash.com/photo-1547592166-23ac45744acd?auto=format&fit=crop&w=800&q=80" alt="Soup"></div>
+                </div>
+            </div>
+            <div class="progress-indicator">02 / 10</div>
+            <div class="nav-controls"><button class="btn-next" onclick="nextSlide()">Next Question <i class="fa-solid fa-arrow-right"></i></button></div>
+        </div>
+
+        <!-- Question 3 -->
+        <div class="slide" id="slide-3">
+            <h2 class="slide-title">Question 03</h2>
+            <div class="content-area">
+                <div class="quiz-layout">
+                    <div>
+                        <p class="instruction-text">In which sentence is <u>became</u> used as a linking verb?</p>
+                        <div class="options-grid">
+                            <button class="option-btn" onclick="checkAnswer(this, 3, true)"><i>A</i> She became a talented architect.</button>
+                            <button class="option-btn" onclick="checkAnswer(this, 3, false)"><i>B</i> She became quickly to the door.</button>
+                            <button class="option-btn" onclick="checkAnswer(this, 3, false)"><i>C</i> She became her coat from the rack.</button>
+                            <button class="option-btn" onclick="checkAnswer(this, 3, false)"><i>D</i> The dog became a bone.</button>
+                        </div>
+                    </div>
+                    <div class="image-container"><img src="https://images.unsplash.com/photo-1487958449913-d9279906470c?auto=format&fit=crop&w=800&q=80" alt="Architect"></div>
+                </div>
+            </div>
+            <div class="progress-indicator">03 / 10</div>
+            <div class="nav-controls"><button class="btn-next" onclick="nextSlide()">Next Question <i class="fa-solid fa-arrow-right"></i></button></div>
+        </div>
+
+        <!-- Question 4 -->
+        <div class="slide" id="slide-4">
+            <h2 class="slide-title">Question 04</h2>
+            <div class="content-area">
+                <div class="quiz-layout">
+                    <div>
+                        <p class="instruction-text">Which of the following is an <strong>Action Verb</strong> showing mental activity?</p>
+                        <div class="options-grid">
+                            <button class="option-btn" onclick="checkAnswer(this, 4, true)"><i>A</i> I <u>remember</u> the summer holidays.</button>
+                            <button class="option-btn" onclick="checkAnswer(this, 4, false)"><i>B</i> I <u>ran</u> across the field.</button>
+                            <button class="option-btn" onclick="checkAnswer(this, 4, false)"><i>C</i> I <u>am</u> very happy today.</button>
+                            <button class="option-btn" onclick="checkAnswer(this, 4, false)"><i>D</i> I <u>smell</u> the fresh flowers.</button>
+                        </div>
+                    </div>
+                    <div class="image-container"><img src="https://images.unsplash.com/photo-1499209974431-9dac3adaf471?auto=format&fit=crop&w=800&q=80" alt="Memory"></div>
+                </div>
+            </div>
+            <div class="progress-indicator">04 / 10</div>
+            <div class="nav-controls"><button class="btn-next" onclick="nextSlide()">Next Question <i class="fa-solid fa-arrow-right"></i></button></div>
+        </div>
+
+        <!-- Question 5 -->
+        <div class="slide" id="slide-5">
+            <h2 class="slide-title">Question 05</h2>
+            <div class="content-area">
+                <div class="quiz-layout">
+                    <div>
+                        <p class="instruction-text">Identify the <strong>Linking Verb</strong> in this sentence:</p>
+                        <div class="sentence-box">"The old house <u>remains</u> silent after midnight."</div>
+                        <div class="options-grid">
+                            <button class="option-btn" onclick="checkAnswer(this, 5, true)"><i>A</i> remains</button>
+                            <button class="option-btn" onclick="checkAnswer(this, 5, false)"><i>B</i> house</button>
+                            <button class="option-btn" onclick="checkAnswer(this, 5, false)"><i>C</i> silent</button>
+                            <button class="option-btn" onclick="checkAnswer(this, 5, false)"><i>D</i> midnight</button>
+                        </div>
+                    </div>
+                    <div class="image-container"><img src="https://images.unsplash.com/photo-1518780664697-55e3ad937233?auto=format&fit=crop&w=800&q=80" alt="House"></div>
+                </div>
+            </div>
+            <div class="progress-indicator">05 / 10</div>
+            <div class="nav-controls"><button class="btn-next" onclick="nextSlide()">Next Question <i class="fa-solid fa-arrow-right"></i></button></div>
+        </div>
+
+        <!-- Question 6 -->
+        <div class="slide" id="slide-6">
+            <h2 class="slide-title">Question 06</h2>
+            <div class="content-area">
+                <div class="quiz-layout">
+                    <div>
+                        <p class="instruction-text">Which sentence contains an <strong>Action Verb</strong>?</p>
+                        <div class="options-grid">
+                            <button class="option-btn" onclick="checkAnswer(this, 6, true)"><i>A</i> The athlete <u>sprinted</u> toward the finish line.</button>
+                            <button class="option-btn" onclick="checkAnswer(this, 6, false)"><i>B</i> The athlete <u>felt</u> exhausted.</button>
+                            <button class="option-btn" onclick="checkAnswer(this, 6, false)"><i>C</i> The athlete <u>was</u> the winner.</button>
+                            <button class="option-btn" onclick="checkAnswer(this, 6, false)"><i>D</i> The athlete <u>seemed</u> nervous.</button>
+                        </div>
+                    </div>
+                    <div class="image-container"><img src="https://images.unsplash.com/photo-1552674605-db6ffd4facb5?auto=format&fit=crop&w=800&q=80" alt="Athlete"></div>
+                </div>
+            </div>
+            <div class="progress-indicator">06 / 10</div>
+            <div class="nav-controls"><button class="btn-next" onclick="nextSlide()">Next Question <i class="fa-solid fa-arrow-right"></i></button></div>
+        </div>
+
+        <!-- Question 7 -->
+        <div class="slide" id="slide-7">
+            <h2 class="slide-title">Question 07</h2>
+            <div class="content-area">
+                <div class="quiz-layout">
+                    <div>
+                        <p class="instruction-text">Determine if the underlined verb is Linking or Action:</p>
+                        <div class="sentence-box">"The gardener <u>grows</u> prize-winning roses."</div>
+                        <div class="options-grid">
+                            <button class="option-btn" onclick="checkAnswer(this, 7, true)"><i>A</i> Action Verb</button>
+                            <button class="option-btn" onclick="checkAnswer(this, 7, false)"><i>B</i> Linking Verb</button>
+                            <button class="option-btn" onclick="checkAnswer(this, 7, false)"><i>C</i> Helping Verb</button>
+                            <button class="option-btn" onclick="checkAnswer(this, 7, false)"><i>D</i> Adverb</button>
+                        </div>
+                    </div>
+                    <div class="image-container"><img src="https://images.unsplash.com/photo-1416870230247-3b4a3382f751?auto=format&fit=crop&w=800&q=80" alt="Roses"></div>
+                </div>
+            </div>
+            <div class="progress-indicator">07 / 10</div>
+            <div class="nav-controls"><button class="btn-next" onclick="nextSlide()">Next Question <i class="fa-solid fa-arrow-right"></i></button></div>
+        </div>
+
+        <!-- Question 8 -->
+        <div class="slide" id="slide-8">
+            <h2 class="slide-title">Question 08</h2>
+            <div class="content-area">
+                <div class="quiz-layout">
+                    <div>
+                        <p class="instruction-text">Determine if the underlined verb is Linking or Action:</p>
+                        <div class="sentence-box">"The gardener <u>grows</u> weary of the long day."</div>
+                        <div class="options-grid">
+                            <button class="option-btn" onclick="checkAnswer(this, 8, false)"><i>A</i> Action Verb</button>
+                            <button class="option-btn" onclick="checkAnswer(this, 8, true)"><i>B</i> Linking Verb</button>
+                            <button class="option-btn" onclick="checkAnswer(this, 8, false)"><i>C</i> Intransitive Verb</button>
+                            <button class="option-btn" onclick="checkAnswer(this, 8, false)"><i>D</i> Noun</button>
+                        </div>
+                    </div>
+                    <div class="image-container"><img src="https://images.unsplash.com/photo-1599423300746-b62533397394?auto=format&fit=crop&w=800&q=80" alt="Garden"></div>
+                </div>
+            </div>
+            <div class="progress-indicator">08 / 10</div>
+            <div class="nav-controls"><button class="btn-next" onclick="nextSlide()">Next Question <i class="fa-solid fa-arrow-right"></i></button></div>
+        </div>
+
+        <!-- Question 9 -->
+        <div class="slide" id="slide-9">
+            <h2 class="slide-title">Question 09</h2>
+            <div class="content-area">
+                <div class="quiz-layout">
+                    <div>
+                        <p class="instruction-text">Which of these can <u>never</u> be an action verb?</p>
+                        <div class="options-grid">
+                            <button class="option-btn" onclick="checkAnswer(this, 9, true)"><i>A</i> seemed</button>
+                            <button class="option-btn" onclick="checkAnswer(this, 9, false)"><i>B</i> tasted</button>
+                            <button class="option-btn" onclick="checkAnswer(this, 9, false)"><i>C</i> smelled</button>
+                            <button class="option-btn" onclick="checkAnswer(this, 9, false)"><i>D</i> appeared</button>
+                        </div>
+                    </div>
+                    <div class="image-container"><img src="https://images.unsplash.com/photo-1506126613408-eca07ce68773?auto=format&fit=crop&w=800&q=80" alt="Thought"></div>
+                </div>
+            </div>
+            <div class="progress-indicator">09 / 10</div>
+            <div class="nav-controls"><button class="btn-next" onclick="nextSlide()">Next Question <i class="fa-solid fa-arrow-right"></i></button></div>
+        </div>
+
+        <!-- Question 10 -->
+        <div class="slide" id="slide-10">
+            <h2 class="slide-title">Question 10</h2>
+            <div class="content-area">
+                <div class="quiz-layout">
+                    <div>
+                        <p class="instruction-text">Identify the <strong>Linking Verb</strong> that connects the subject to a noun (predicate nominative):</p>
+                        <div class="sentence-box">"Mr. Henderson <u>is</u> our new science teacher."</div>
+                        <div class="options-grid">
+                            <button class="option-btn" onclick="checkAnswer(this, 10, true)"><i>A</i> is</button>
+                            <button class="option-btn" onclick="checkAnswer(this, 10, false)"><i>B</i> Mr. Henderson</button>
+                            <button class="option-btn" onclick="checkAnswer(this, 10, false)"><i>C</i> new</button>
+                            <button class="option-btn" onclick="checkAnswer(this, 10, false)"><i>D</i> teacher</button>
+                        </div>
+                    </div>
+                    <div class="image-container"><img src="https://images.unsplash.com/photo-1532094349884-543bb11783ac?auto=format&fit=crop&w=800&q=80" alt="Science"></div>
+                </div>
+            </div>
+            <div class="progress-indicator">10 / 10</div>
+            <div class="nav-controls"><button class="btn-next" onclick="nextSlide()">Show Results <i class="fa-solid fa-square-poll-vertical"></i></button></div>
+        </div>
+
+        <!-- Result Slide -->
+        <div class="slide" id="slide-results">
+            <div class="results-container">
+                <h2 style="font-family: 'Poppins'; text-transform: uppercase; letter-spacing: 5px; color: #818cf8;">Final Score</h2>
+                <div class="final-score" id="final-score">0<span class="score-total">/10</span></div>
+                <div class="feedback-message" id="final-message">Assessment Complete!</div>
+                <button class="btn-next visible" style="position: relative; opacity: 1; pointer-events: auto;" onclick="location.reload()">Restart Mastery</button>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        let currentSlideIndex = 0;
+        let score = 0;
+        let answeredQuestions = new Set();
+        const slides = document.querySelectorAll('.slide');
+
+        // Sound Synthesis Engine
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        const audioCtx = new AudioCtx();
+
+        function playSound(type) {
+            const oscillator = audioCtx.createOscillator();
+            const gainNode = audioCtx.createGain();
+            
+            oscillator.connect(gainNode);
+            gainNode.connect(audioCtx.destination);
+
+            if (type === 'correct') {
+                oscillator.type = 'sine';
+                oscillator.frequency.setValueAtTime(523.25, audioCtx.currentTime); 
+                oscillator.frequency.exponentialRampToValueAtTime(880, audioCtx.currentTime + 0.1); 
+                gainNode.gain.setValueAtTime(0, audioCtx.currentTime);
+                gainNode.gain.linearRampToValueAtTime(0.2, audioCtx.currentTime + 0.05);
+                gainNode.gain.linearRampToValueAtTime(0, audioCtx.currentTime + 0.3);
+                oscillator.start();
+                oscillator.stop(audioCtx.currentTime + 0.3);
+            } else if (type === 'incorrect') {
+                oscillator.type = 'triangle';
+                oscillator.frequency.setValueAtTime(220, audioCtx.currentTime); 
+                oscillator.frequency.linearRampToValueAtTime(110, audioCtx.currentTime + 0.2); 
+                gainNode.gain.setValueAtTime(0.1, audioCtx.currentTime);
+                gainNode.gain.linearRampToValueAtTime(0, audioCtx.currentTime + 0.4);
+                oscillator.start();
+                oscillator.stop(audioCtx.currentTime + 0.4);
+            }
+        }
+
+        function nextSlide() {
+            if (audioCtx.state === 'suspended') audioCtx.resume();
+            if (currentSlideIndex < slides.length - 1) {
+                slides[currentSlideIndex].classList.remove('active');
+                currentSlideIndex++;
+                slides[currentSlideIndex].classList.add('active');
+            }
+        }
+
+        function checkAnswer(btn, questionId, isCorrect) {
+            if (answeredQuestions.has(questionId)) return;
+            answeredQuestions.add(questionId);
+
+            const allBtns = btn.parentElement.querySelectorAll('.option-btn');
+            allBtns.forEach(b => b.style.pointerEvents = 'none');
+
+            if (isCorrect) {
+                playSound('correct');
+                btn.classList.add('correct');
+                btn.innerHTML += ' <i class="fa-solid fa-circle-check" style="margin-left: auto;"></i>';
+                score++;
+            } else {
+                playSound('incorrect');
+                btn.classList.add('incorrect');
+                btn.innerHTML += ' <i class="fa-solid fa-circle-xmark" style="margin-left: auto;"></i>';
+                allBtns.forEach(b => {
+                    if (b.getAttribute('onclick').includes('true')) b.classList.add('correct');
+                });
+            }
+
+            const nextBtn = slides[currentSlideIndex].querySelector('.btn-next');
+            if (nextBtn) nextBtn.classList.add('visible');
+
+            document.getElementById('final-score').innerHTML = `${score}<span class="score-total">/10</span>`;
+            const msg = document.getElementById('final-message');
+            if (score === 10) msg.innerText = "Verb Virtuoso!";
+            else if (score >= 8) msg.innerText = "Action-Packed Success!";
+            else if (score >= 6) msg.innerText = "Solid Progress!";
+            else msg.innerText = "Review the 'Is-it-Action' test!";
+        }
+    </script>
+</body>
+</html>
